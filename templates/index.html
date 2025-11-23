@@ -2,32 +2,81 @@
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Порівняння текстів</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/style.css') }}">
 </head>
-<body class="bg-light pt-5">
-<div class="container">
-    <div class="card shadow p-4">
-        <h2 class="text-center mb-4">🔍 Перевірка подібності</h2>
-        <form method="post" action="/">
-            <div class="row">
-                <div class="col-md-6 mb-3">
-                    <label class="form-label">Текст 1</label>
-                    <textarea class="form-control" name="text1" rows="6" required>{{ text1 }}</textarea>
+<body>
+
+    <div id="loader-overlay">
+        <div class="spinner"></div>
+        <div class="loading-text">Аналізуємо тексти...</div>
+    </div>
+
+    <div class="main-card">
+        <h1>Програма визначення подібності текстів</h1>
+
+        <form method="post" enctype="multipart/form-data" id="compareForm">
+            <div class="comparison-grid">
+                
+                <div class="input-box">
+                    <div class="input-header">
+                        <h3>Текст №1</h3>
+                        <div class="file-upload">
+                            <label for="file1" class="custom-file-upload">
+                                📁 Завантажити файл
+                            </label>
+                            <input type="file" id="file1" name="file1" onchange="updateFileName(this, 'fileName1')">
+                            <span id="fileName1" class="file-name"></span>
+                        </div>
+                    </div>
+                    <textarea name="text1" placeholder="Вставте текст або завантажте файл (PDF, Зображення, TXT)...">{{ text1 }}</textarea>
                 </div>
-                <div class="col-md-6 mb-3">
-                    <label class="form-label">Текст 2</label>
-                    <textarea class="form-control" name="text2" rows="6" required>{{ text2 }}</textarea>
+
+                <div class="input-box">
+                    <div class="input-header">
+                        <h3>Текст №2</h3>
+                        <div class="file-upload">
+                            <label for="file2" class="custom-file-upload">
+                                📁 Завантажити файл
+                            </label>
+                            <input type="file" id="file2" name="file2" onchange="updateFileName(this, 'fileName2')">
+                            <span id="fileName2" class="file-name"></span>
+                        </div>
+                    </div>
+                    <textarea name="text2" placeholder="Вставте текст або завантажте файл (PDF, Зображення, TXT)...">{{ text2 }}</textarea>
                 </div>
             </div>
-            <button class="btn btn-primary w-100" type="submit">Порівняти</button>
+
+            <button type="submit" class="submit-btn">Порівняти</button>
         </form>
+
         {% if result is not none %}
-        <div class="mt-4 text-center p-3 border rounded bg-white">
-            <h3>Схожість: <span class="text-primary">{{ result }}%</span></h3>
-        </div>
+            <div class="result-box">
+                Схожість: {{ result }}%
+            </div>
         {% endif %}
     </div>
-</div>
+
+    <script>
+        function updateFileName(input, spanId) {
+            const span = document.getElementById(spanId);
+            if (input.files && input.files.length > 0) {
+                span.textContent = input.files[0].name;
+            } else {
+                span.textContent = "";
+            }
+        }
+
+        const form = document.getElementById('compareForm');
+        const loader = document.getElementById('loader-overlay');
+
+        form.addEventListener('submit', function() {
+            loader.classList.add('active'); 
+        });
+    </script>
+
 </body>
 </html>
