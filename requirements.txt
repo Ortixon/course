@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+python-multipart
+scikit-learn
+numpy
+Pillow
+pytesseract
+pypdf
+jinja2
